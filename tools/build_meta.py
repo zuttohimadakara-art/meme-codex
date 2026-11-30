@@ -50,7 +50,7 @@ NAV = [
     ("Wild Rift", "/", "nav_wildrift"),
     ("Mobile Legends", "/mlbb/", "nav_mlbb"),
     ("Counters", "/counters/", "nav_counters"),
-    ("About", "/about.html", "nav_about"),
+    ("About", "/about/", "nav_about"),
 ]
 
 TIER_ORDER = ["S+", "S", "A", "B", "C", "D"]
@@ -187,8 +187,8 @@ def footer_html(count: int, extra: str = "") -> str:
     Tencent's own China-server statistics; Mobile Legends data comes from the official ranked
     statistics. Not endorsed by Riot Games, Tencent or Moonton.</p>
     <p class="foot-links">
-      <a href="/about.html" data-i18n="foot_about">About</a> ·
-      <a href="/privacy.html" data-i18n="foot_privacy">Privacy</a> ·
+      <a href="/about/" data-i18n="foot_about">About</a> ·
+      <a href="/privacy/" data-i18n="foot_privacy">Privacy</a> ·
       <a href="/llms.txt">llms.txt</a> ·
       <a href="/sitemap.xml" data-i18n="foot_sitemap">Sitemap</a>
     </p>
@@ -924,8 +924,8 @@ def main() -> int:
 
     # ---- collections ----
     urls = [(f"https://{SITE['domain']}/", "1.0"),
-            (f"https://{SITE['domain']}/about.html", "0.5"),
-            (f"https://{SITE['domain']}/privacy.html", "0.3")]
+            (f"https://{SITE['domain']}/about/", "0.5"),
+            (f"https://{SITE['domain']}/privacy/", "0.3")]
     for r in meta["ranks"]:
         write_text(os.path.join(root, "rank", r["key"], "index.html"),
                    wr_collection(wr, "rank", r["key"], r["label"],

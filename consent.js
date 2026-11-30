@@ -129,8 +129,16 @@
         if (c && c.country) return cb(!!c.region);
       } catch (e) {}
     }
-    fetch('/geo', { cache: 'no-store' })
+    // The geo function lives at /api/geo on Vercel and at /geo on
+    // Cloudflare Pages. Try both so the same file works on either host.
+    fetch('/api/geo', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.country) return fetch('/geo', { cache: 'no-store' }).then(function (r) {
+          return r.ok ? r.json() : null;
+        }, function () { return null; });
+        return d;
+      })
       .then(function (d) {
         if (!d || !d.country) {
           // We could not work out where the reader is. Assume the CMP

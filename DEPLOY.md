@@ -1,99 +1,93 @@
 # Deploying to getquickfire.com
 
-The site is built, committed and pushed to `main`. It is **already published to GitHub
-Pages** — the workflow ran and `gh-pages` carries the new build (verified: the home page
-is `Wild Rift China Server Meta — 143 Champions…`, and the old meme pages are gone).
+## The topology (read this first)
 
-But the domain does not point at GitHub Pages yet:
+There are **two repositories**, and they hold the same tree:
 
-```
-getquickfire.com  A  216.198.79.1      ← Vercel
-```
+| Repo | Role |
+|---|---|
+| `zuttohimadakara-art/quickfire` | **the deploy source.** The Vercel project that owns `getquickfire.com` watches this repo's `main` branch. |
+| `zuttohimadakara-art/meme-codex` | the working copy, and the repo the GitHub Pages workflow publishes to `gh-pages`. |
 
-That A record points at a Vercel project that is **not connected to this repository**
-(the repo's deployment history contains only `github-pages` entries, no Vercel
-deployments). So pushing to `main` updates GitHub Pages, but the domain keeps serving
-Vercel — which still has the old meme site.
-
-Pick one of the two routes below. Both are a few minutes of your time; Route A is the
-better long-term setup.
-
----
-
-## Route A — connect the repo to Vercel (recommended)
-
-Keeps Vercel, and every future push deploys by itself.
-
-1. Vercel dashboard → your project (the one with `getquickfire.com` attached)
-2. **Settings → Git** → *Connect Git Repository*
-   → `zuttohimadakara-art` → `meme-codex`
-3. **Production Branch**: `main`
-4. Save. Vercel deploys immediately.
-
-The repo already contains `vercel.json`, `CNAME` and `api/geo.js`, so a static deploy
-with the Functions route should work as-is.
-
-> While you are in there: **Settings → Functions → Include Vercel IP geolocation → on.**
-> `/api/geo` reads `x-vercel-ip-country` to decide whether the reader is in the EEA/UK/CH
-> for the consent banner. Without it the site assumes the CMP region, which is the safe
-> default but shows the notice to more people than necessary.
-
-## Route B — point the domain at GitHub Pages (fastest)
-
-The site is already published there and the `CNAME` file is in the build, so this is a
-DNS change only.
-
-1. Porkbun → *Domain* → `getquickfire.com` → *DNS Records*
-2. **Replace** the `A` record `216.198.79.1` with GitHub Pages' addresses:
-
-   | Type | Host | Value |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-
-   Or, if you prefer a CNAME, use `zuttohimadakara-art.github.io`.
-3. Leave the `CNAME` file alone — GitHub Pages needs it to serve the custom domain.
-
-DNS changes take a few minutes to propagate.
-
-## Route C — the CLI
-
-If you would rather authenticate locally:
+They were forked from each other at `ce4dd38`, so they share a history. **A change only
+goes live if it is pushed to `quickfire`.**
 
 ```bash
-npm i -g vercel
-cd <this repo>
-vercel login
-vercel link                 # pick the project that owns getquickfire.com
-vercel --prod
+git remote add quickfire https://github.com/zuttohimadakara-art/quickfire.git
+git push quickfire main:main
 ```
 
-`vercel link` writes a `.vercel/project.json`; add it to `.gitignore` if you use this
-route so it does not end up in the repository.
+Push to both and they stay in step:
+
+```bash
+git push origin main && git push quickfire main:main
+```
 
 ---
 
-## After it is live
+## What happens on a push
 
-Check these three URLs:
-
-- `https://getquickfire.com/` — the tier list
-- `https://getquickfire.com/c/aatrox/` — a champion page
-- `https://getquickfire.com/mlbb/` — Mobile Legends
-
-Then submit the new sitemap in Google Search Console: `https://getquickfire.com/sitemap.xml`
-— it now lists 296 URLs instead of 2.
+1. **Vercel** deploys `main` of `quickfire` to production → `getquickfire.com`.
+   Typically live within a minute. The `vercel[bot]` deployment shows up in the
+   repo's *Deployments* tab.
+2. **GitHub Pages** publishes the same tree to the `gh-pages` branch of whichever
+   repo you pushed to. Because the build contains a `CNAME` file, GitHub Pages
+   redirects its own URLs to `getquickfire.com`, so the Pages deployment is a
+   mirror, not a second site.
 
 ---
 
-## One thing that still needs your input
+## Before you push: regenerate the site
+
+The HTML is generated. If you have changed anything under `data/`, rebuild first:
+
+```bash
+python tools/build_wr_data.py      # re-fetch Wild Rift CN + Data Dragon
+python tools/build_mlbb_data.py    # re-fetch Mobile Legends
+python tools/build_meta.py         # emit every page, the sitemap and the data
+python tools/validate.py           # links, JSON-LD, sitemap, images
+```
+
+`tools/validate.py` must pass before a push — it is what catches a broken
+canonical or a dead internal link across 297 pages.
+
+---
+
+## DNS
+
+`getquickfire.com` resolves to `216.198.79.1`, which is Vercel. Leave it alone
+unless you are moving off Vercel.
+
+If you ever want GitHub Pages to serve the domain instead, replace that A record
+with GitHub's addresses (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`)
+and keep the `CNAME` file. GitHub Pages already has the build.
+
+---
+
+## URL shapes
+
+`vercel.json` sets `trailingSlash: true` and `cleanUrls: true`, so:
+
+- every directory page has a trailing slash — `/c/aatrox/`, `/rank/4/`, `/about/`
+- `about` and `privacy` are **directories** (`about/index.html`), not flat files,
+  because a flat `about.html` cannot have the trailing slash Vercel redirects to
+- the geo function is at `/api/geo` (Vercel) — `consent.js` tries `/api/geo`
+  first and falls back to `/geo` for Cloudflare Pages
+
+---
+
+## Still needs your input
 
 **Microsoft Clarity** is wired up but deliberately disabled: `CLARITY_ID` in
-`consent.js` is empty, so no analytics are sent anywhere until you put your own project
-id in it. Set it and Clarity starts loading — but only after the reader consents.
+`consent.js` is empty, so no analytics are sent anywhere until you put your own
+project id in it. Set it and Clarity starts loading — but only after the reader
+consents.
 
-**AdSense** is live under your publisher id `pub-7628709998264706` (already in
-`ads.txt`). The consent banner is Google's certified IAB TCF CMP, which is what makes
+**AdSense** is live under `pub-7628709998264706` (already in `ads.txt`). The
+consent banner is Google's certified IAB TCF CMP, which is what makes
 personalised ads work in the EEA.
+
+**One thing is missing that we could not find a source for:** the Wild Rift
+item/rune builds that wrchina.gg publishes from the China-server leaderboard.
+Tencent exposes no public endpoint for them. The MLBB builds are there, because
+that source publishes them.
