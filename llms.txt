@@ -1,0 +1,26 @@
+# Moba Meta (getquickfire.com)
+
+> Wild Rift China server meta and Mobile Legends: Bang Bang builds — win rate, pick rate, ban rate, real builds and counters, updated daily.
+
+## Wild Rift — China server
+
+143 champions with win rate, pick rate and ban rate from Tencent's own China-server ranked statistics, across 4 rank brackets and five lanes.
+
+- Data date: 20261129
+- Brackets: Diamond+ (钻石及以上), Master+ (大师及以上), King (王者), Sovereign (峡谷之巅超越者)
+- `/` — the tier list, filterable by bracket, lane and tier
+- `/c/<slug>/` — one page per champion: statistics, roles, abilities
+- `/rank/<n>/`, `/lane/<lane>/`, `/tier/<tier>/` — landing pages per bracket, lane and tier
+- `/data/index.json` — machine-readable index
+- `/data/champions/<slug>.json` — machine-readable record for one champion
+
+## Mobile Legends: Bang Bang
+
+133 heroes with win, pick and ban rate and the builds that are actually being played.
+
+- `/mlbb/` — the hero tier list
+- `/mlbb/<slug>/` — one page per hero
+
+## Usage
+
+The analysis here is original. Cite the individual page.
