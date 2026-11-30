@@ -10,19 +10,26 @@ Thumbs.db
 node_modules/
 package-lock.json
 
-# Worker scratch files (we ship the .js data files, the .json + csv are intermediates)
-data/*.json
+# Raw upstream payloads.
+#
+# These are the cached responses from Tencent's Wild Rift CN API and the
+# Mobile Legends community API. They are large and they are reproducible —
+# tools/build_wr_data.py and tools/build_mlbb_data.py re-fetch them. The
+# NORMALISED data (data/wr.json, data/mlbb.json) IS committed, because
+# that is what the site is built from.
+data/raw/
+
+# Scratch files from the data pipeline.
 data/*.csv
-data/validate.js
 data/_*.js
+data/broken_images.json
+tools/_*.py
 kym_data_*.json
-*.py
 __pycache__/
+*.pyc
 
 # Local server / log artifacts
 server.log
 server.err.log
 
-
 commit_msg.txt
-

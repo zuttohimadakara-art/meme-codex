@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Moba Meta</title>
+<meta name="description" content="What Moba Meta stores, what it does not, and how advertising consent works on this site.">
+<meta name="robots" content="index, follow">
+<meta name="google-adsense-account" content="ca-pub-7628709998264706">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://getquickfire.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moba Meta">
+<meta property="og:title" content="Privacy — Moba Meta">
+<meta property="og:description" content="What Moba Meta stores, and what it does not.">
+<meta property="og:url" content="https://getquickfire.com/privacy.html">
+<meta property="og:image" content="https://getquickfire.com/img/og/brand.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css?v=10">
+<script src="/i18n.js?v=10"></script>
+<script defer src="/app.js?v=10"></script>
+<script defer src="/consent.js"></script>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="Moba Meta home"><span>Moba<span class="accent">Meta</span></span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/" class="nav-link" data-i18n="nav_wildrift">Wild Rift</a>
+      <a href="/mlbb/" class="nav-link" data-i18n="nav_mlbb">Mobile Legends</a>
+      <a href="/counters/" class="nav-link" data-i18n="nav_counters">Counters</a>
+      <a href="/about.html" class="nav-link" data-i18n="nav_about">About</a>
+    </nav>
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path>
+      </svg>
+      <input type="search" id="searchInput" placeholder="Search champions…" autocomplete="off" aria-label="Search champions" data-i18n-ph="search_ph" data-i18n-aria="search_label">
+    </div>
+    <div class="meta-info">
+      <span class="pill" id="patch">Moba Meta</span>
+      <span class="pill" id="ddate"></span>
+      <button type="button" class="pill pill-btn pill-solo" id="notify-btn" data-i18n="notify">Alerts</button>
+      <select class="pill lang-sel" id="langSel" aria-label="Language"></select>
+      <button type="button" class="pill pill-btn" id="share-btn" data-i18n="share">Share</button>
+      <button type="button" class="pill pill-btn pill-solo" id="install-btn" hidden data-i18n="install_app">Install app</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="detail">
+  <article class="detail-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/" data-i18n="crumbs_home">Home</a> <span>/</span><span aria-current="page">Privacy</span>
+    </nav>
+
+    <header class="detail-head">
+      <span class="eyebrow">Privacy</span>
+      <h1 class="detail-title">Privacy</h1>
+      <p class="detail-lede">Short version: no accounts, no sign-in, no analytics without your
+      consent, and no server-side tracking of who you are.</p>
+    </header>
+
+    <section class="prose">
+      <h2>What we store</h2>
+      <p>Nothing on our side. The site is a static archive: the pages, the data and the images are
+      files on a CDN, and reading them does not create a profile of you.</p>
+
+      <h2>Your browser's local storage</h2>
+      <p>Two small values are kept in your browser's <code>localStorage</code>:</p>
+      <ul>
+        <li><code>wrlang</code> — the language you picked, so the site does not ask again.</li>
+        <li><code>wrconsent_optout</code> — whether you chose to opt out of personalised advertising.</li>
+      </ul>
+      <p>Both stay on your device. Clearing site data removes them.</p>
+
+      <h2>Advertising and consent</h2>
+      <p>Advertising on this site is served by Google AdSense. Google provides an
+      <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener"
+      target="_blank">certified consent management platform</a> (IAB TCF), which asks you about
+      personalised advertising before any personalised ad is served. If you are in the European
+      Economic Area, the United Kingdom or Switzerland, you will see that notice before ads load.</p>
+      <p>Google's ad cookies and related identifiers are set only in line with the consent you give.
+      You can change your choice at any time through the "Privacy choices" link Google adds to the
+      consent notice, and you can opt out of personalised advertising entirely at
+      <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">Google Ads
+      Settings</a>. This site also honours a manual opt-out recorded on this page, everywhere,
+      including in regions where the CMP never appears.</p>
+
+      <h2>Analytics</h2>
+      <p>No analytics script runs unless you consent to it. Where consent is given, we use Microsoft
+      Clarity, which records page views and interactions in aggregate so we can tell which pages are
+      actually useful. It is never loaded without consent, and it does not follow you around the
+      wider web.</p>
+
+      <h2>Server logs</h2>
+      <p>Our host, like every web host, keeps request logs for security and abuse prevention.
+      These include your IP address, the URL requested and a timestamp. They are not used to build a
+      profile of you and are not sold or shared.</p>
+
+      <h2>Third-party content</h2>
+      <p>Champion art is served from Tencent's and Riot's CDNs, and the Mobile Legends data comes from
+      a third-party API. Loading an image or a script from one of those hosts means that host sees
+      your IP address and user agent under their own privacy policies. We cannot prevent that and do
+      not control those servers.</p>
+
+      <h2>Push notifications</h2>
+      <p>If you turn on alerts, your browser holds a notification subscription on your own device.
+      Nothing about you is sent with it beyond what the browser requires. You can turn alerts off at
+      any time from the bell in the header, or by blocking notifications for this site.</p>
+
+      <h2>Children</h2>
+      <p>This is a reference site about competitive games, not directed at children. We do not
+      knowingly collect personal information from anyone, of any age.</p>
+
+      <h2>Changes</h2>
+      <p>When this policy changes, the updated version is published on this page. The build date of
+      the site is in the sitemap.</p>
+    </section>
+
+    <nav class="detail-nav">
+      <a class="detail-nav-item" href="/">← Tier list</a>
+      <a class="detail-nav-item" href="/about.html">About →</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner">
+    <p class="foot-note" data-i18n="foot_note">Unofficial reference. Wild Rift data comes from
+    Tencent's own China-server statistics; Mobile Legends data comes from the official ranked
+    statistics. Not endorsed by Riot Games, Tencent or Moonton.</p>
+    <p class="foot-links">
+      <a href="/about.html" data-i18n="foot_about">About</a> ·
+      <a href="/privacy.html" data-i18n="foot_privacy">Privacy</a> ·
+      <a href="/llms.txt">llms.txt</a> ·
+      <a href="/sitemap.xml" data-i18n="foot_sitemap">Sitemap</a>
+    </p>
+    <p class="foot-copy">© 2026 Moba Meta.</p>
+  </div>
+</footer>
+</body>
+</html>
